@@ -1,0 +1,43 @@
+server:
+  host: 127.0.0.1
+  port: 8888
+  read_timeout: 30  # seconds
+  write_timeout: 30 # seconds
+  idle_timeout: 120 # seconds
+
+logger:
+  level: info
+  root_path: "./storage/logs"
+  filename: "/app.log"
+  max_age: 30 # days
+  max_size: 64 # MB
+  max_backups: 10
+  compress: true
+  enable_console: true
+
+db:
+  driver: mysql
+  source: rapid-go:rapid-go123@tcp(127.0.0.1:13306)/rapid-go?parseTime=True&loc=Local
+  max_open_conns: 100
+  max_idle_conns: 10
+  conn_max_lifetime: 600 # seconds
+  enable_file_log: true
+  log_level: info
+  root_path: "./storage/logs"
+  filename: "/db.log"
+  slow_threshold: 200 # ms
+
+redis:
+  addr: 127.0.0.1:6379
+  password: ""
+  db: 0
+  pool_size: 100
+  read_timeout: 10 # seconds
+  write_timeout: 10 # seconds
+
+jwt:
+  secret: "rapid-go-jwt-secret-key-2025"
+  access_expiry: 30 # minutes
+  refresh_expiry: 7 # days
+  issuer: "rapid-go"
+
