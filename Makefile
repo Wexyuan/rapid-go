@@ -11,7 +11,7 @@ help:
 # 运行数据库迁移
 migrate:
 	@echo "Running database migration..."
-	go run ./cmd/server/migration
+	go run ./cmd/migration
 
 # 生成wire依赖
 wire:
