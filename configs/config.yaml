@@ -1,43 +1,47 @@
+# 服务器配置
 server:
-  host: 127.0.0.1
-  port: 8888
-  read_timeout: 30  # seconds
-  write_timeout: 30 # seconds
-  idle_timeout: 120 # seconds
+  host: 127.0.0.1          # 服务器地址
+  port: 8888               # 服务器端口
+  read_timeout: 30         # 读取超时时间(秒)
+  write_timeout: 30        # 写入超时时间(秒)
+  idle_timeout: 120        # 空闲超时时间(秒)
 
+# 日志配置
 logger:
-  level: info
-  root_path: "./storage/logs"
-  filename: "/app.log"
-  max_age: 30 # days
-  max_size: 64 # MB
-  max_backups: 10
-  compress: true
-  enable_console: true
+  level: info              # 日志级别(debug/info/warn/error)
+  root_path: "./storage/logs"  # 日志根目录
+  filename: "/app.log"     # 日志文件名
+  max_age: 30              # 日志保留天数
+  max_size: 64             # 日志文件最大大小(MB)
+  max_backups: 10          # 日志备份数量
+  compress: true           # 是否压缩日志
+  enable_console: true     # 是否启用控制台输出
 
+# 数据库配置
 db:
-  driver: mysql
-  source: rapid-go:rapid-go123@tcp(127.0.0.1:13306)/rapid-go?parseTime=True&loc=Local
-  max_open_conns: 100
-  max_idle_conns: 10
-  conn_max_lifetime: 600 # seconds
-  enable_file_log: true
-  log_level: info
-  root_path: "./storage/logs"
-  filename: "/db.log"
-  slow_threshold: 200 # ms
+  driver: mysql            # 数据库驱动(mysql/postgres/sqlite)
+  source: rapid-go:rapid-go123@tcp(127.0.0.1:13306)/rapid-go?parseTime=True&loc=Local  # 数据库连接字符串
+  max_open_conns: 100      # 最大打开连接数
+  max_idle_conns: 10       # 最大空闲连接数
+  conn_max_lifetime: 600   # 连接最大生命周期(秒)
+  enable_file_log: true    # 是否启用数据库日志
+  log_level: info          # 数据库日志级别
+  root_path: "./storage/logs"  # 数据库日志根目录
+  filename: "/db.log"      # 数据库日志文件名
+  slow_threshold: 200      # 慢查询阈值(毫秒)
 
+# Redis配置
 redis:
-  addr: 127.0.0.1:6379
-  password: ""
-  db: 0
-  pool_size: 100
-  read_timeout: 10 # seconds
-  write_timeout: 10 # seconds
+  addr: 127.0.0.1:6379     # Redis地址
+  password: ""             # Redis密码
+  db: 0                    # Redis数据库
+  pool_size: 100           # 连接池大小
+  read_timeout: 10         # 读取超时时间(秒)
+  write_timeout: 10        # 写入超时时间(秒)
 
+# JWT配置
 jwt:
-  secret: "rapid-go-jwt-secret-key-2025"
-  access_expiry: 30 # minutes
-  refresh_expiry: 7 # days
-  issuer: "rapid-go"
-
+  secret: "rapid-go-jwt-secret-key-2025"  # JWT密钥，生产环境请修改
+  access_expiry: 30        # 访问令牌过期时间(分钟)
+  refresh_expiry: 7        # 刷新令牌过期时间(天)
+  issuer: "rapid-go"       # JWT签发者
