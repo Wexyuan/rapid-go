@@ -1,11 +1,17 @@
-.PHONY: wire run build clean help
+.PHONY: wire run build clean migrate help
 
 help:
 	@echo "Available commands:"
-	@echo "  wire  - Generate wire dependencies"
-	@echo "  run   - Run the application"
-	@echo "  build - Build the application"
-	@echo "  clean - Clean build files"
+	@echo "  migrate - Run database migration"
+	@echo "  wire    - Generate wire dependencies"
+	@echo "  run     - Run application"
+	@echo "  build   - Build application"
+	@echo "  clean   - Clean build files"
+
+# 运行数据库迁移
+migrate:
+	@echo "Running database migration..."
+	go run ./cmd/server/migration
 
 # 生成wire依赖
 wire:
@@ -21,6 +27,7 @@ run: wire
 build: wire
 	@echo "Building application..."
 	go build -o bin/server ./cmd/server
+
 
 # 清理构建文件
 clean:
